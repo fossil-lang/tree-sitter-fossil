@@ -1,0 +1,148 @@
+================================================================================
+Import statement - simple
+================================================================================
+
+open Foo
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    module: (path (identifier))))
+
+================================================================================
+Import statement - qualified path
+================================================================================
+
+open Foo::Bar::Baz
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    module: (path (qualified_path (identifier) (identifier) (identifier)))))
+
+================================================================================
+Import statement - with alias
+================================================================================
+
+open Foo::Bar as B
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    module: (path (qualified_path (identifier) (identifier)))
+    alias: (identifier)))
+
+================================================================================
+Let binding - simple
+================================================================================
+
+let x = 42
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_statement
+    name: (identifier)
+    value: (literal (integer_literal))))
+
+================================================================================
+Let binding - with type annotation
+================================================================================
+
+let x: int = 42
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_statement
+    name: (identifier)
+    type: (primitive_type)
+    value: (literal (integer_literal))))
+
+================================================================================
+Let binding - function
+================================================================================
+
+let identity = fn (x) -> x
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (let_statement
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameter_list (parameter name: (identifier)))
+      body: (identifier))))
+
+================================================================================
+Type statement - simple
+================================================================================
+
+type Name = int
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (primitive_type)))
+
+================================================================================
+Type statement - record type
+================================================================================
+
+type Person = {
+    name: string,
+    age: int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (record_type
+      (record_type_field
+        name: (identifier)
+        type: (primitive_type))
+      (record_type_field
+        name: (identifier)
+        type: (primitive_type)))))
+
+================================================================================
+Type statement - type provider
+================================================================================
+
+type Data = csv<"file.csv">
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (type_provider
+      provider: (path (identifier))
+      (literal (string_literal)))))
+
+================================================================================
+Multiple statements
+================================================================================
+
+open Foo
+let x = 42
+type Name = string
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    module: (path (identifier)))
+  (let_statement
+    name: (identifier)
+    value: (literal (integer_literal)))
+  (type_statement
+    name: (identifier)
+    definition: (primitive_type)))

@@ -1,0 +1,225 @@
+================================================================================
+Primitive type - int
+================================================================================
+
+type X = int
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (primitive_type)))
+
+================================================================================
+Primitive type - bool
+================================================================================
+
+type X = bool
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (primitive_type)))
+
+================================================================================
+Primitive type - string
+================================================================================
+
+type X = string
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (primitive_type)))
+
+================================================================================
+Unit type
+================================================================================
+
+type X = ()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (unit_type)))
+
+================================================================================
+Named type
+================================================================================
+
+type X = MyType
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (named_type (path (identifier)))))
+
+================================================================================
+List type
+================================================================================
+
+type X = [int]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (list_type element: (primitive_type))))
+
+================================================================================
+Function type - no parameters
+================================================================================
+
+type X = () -> int
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (function_type return: (primitive_type))))
+
+================================================================================
+Function type - with parameters
+================================================================================
+
+type X = (int, string) -> bool
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (function_type
+      (primitive_type)
+      (primitive_type)
+      return: (primitive_type))))
+
+================================================================================
+Record type - empty
+================================================================================
+
+type X = {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (record_type)))
+
+================================================================================
+Record type - with fields
+================================================================================
+
+type Person = {
+    name: string,
+    age: int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (record_type
+      (record_type_field
+        name: (identifier)
+        type: (primitive_type))
+      (record_type_field
+        name: (identifier)
+        type: (primitive_type)))))
+
+================================================================================
+Record type - with attributes
+================================================================================
+
+type User = {
+    #[uri("http://example.com/name")]
+    username: string
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (record_type
+      (record_type_field
+        (attribute
+          name: (identifier)
+          (literal (string_literal)))
+        name: (identifier)
+        type: (primitive_type)))))
+
+================================================================================
+Type provider - single argument
+================================================================================
+
+type Data = csv<"file.csv">
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (type_provider
+      provider: (path (identifier))
+      (literal (string_literal)))))
+
+================================================================================
+Type provider - multiple arguments
+================================================================================
+
+type Data = provider<"arg1", "arg2">
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (type_provider
+      provider: (path (identifier))
+      (literal (string_literal))
+      (literal (string_literal)))))
+
+================================================================================
+Type application
+================================================================================
+
+type X = List<int>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (type_application
+      constructor: (path (identifier))
+      (primitive_type))))
+
+================================================================================
+Type application - multiple arguments
+================================================================================
+
+type X = Map<string, int>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (type_application
+      constructor: (path (identifier))
+      (primitive_type)
+      (primitive_type))))
