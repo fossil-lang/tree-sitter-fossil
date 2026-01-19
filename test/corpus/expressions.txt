@@ -20,7 +20,7 @@ String literal
 
 (source_file
   (expression_statement
-    (literal (string_literal))))
+    (literal (string_literal (simple_string)))))
 
 ================================================================================
 Boolean literal - true
@@ -98,7 +98,7 @@ Record expression - with fields
     (record_expression
       (record_field
         name: (identifier)
-        value: (literal (string_literal)))
+        value: (literal (string_literal (simple_string))))
       (record_field
         name: (identifier)
         value: (literal (integer_literal))))))
@@ -269,3 +269,40 @@ Unit expression
 (source_file
   (expression_statement
     (unit_expression)))
+
+================================================================================
+String interpolation - simple variable
+================================================================================
+
+"Hello ${name}!"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (literal
+      (string_literal
+        (interpolated_string
+          (string_content)
+          (interpolation
+            expression: (identifier))
+          (string_content))))))
+
+================================================================================
+String interpolation - field access
+================================================================================
+
+"Name: ${person.name}"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (literal
+      (string_literal
+        (interpolated_string
+          (string_content)
+          (interpolation
+            expression: (interpolation_member_expression
+              object: (identifier)
+              property: (identifier))))))))

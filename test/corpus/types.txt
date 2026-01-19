@@ -158,7 +158,7 @@ type User = {
       (record_type_field
         (attribute
           name: (identifier)
-          (literal (string_literal)))
+          (literal (string_literal (simple_string))))
         name: (identifier)
         type: (primitive_type)))))
 
@@ -166,7 +166,7 @@ type User = {
 Type provider - single argument
 ================================================================================
 
-type Data = csv<"file.csv">
+type Data = csv!("file.csv")
 
 --------------------------------------------------------------------------------
 
@@ -174,14 +174,16 @@ type Data = csv<"file.csv">
   (type_statement
     name: (identifier)
     definition: (type_provider
-      provider: (path (identifier))
-      (literal (string_literal)))))
+      provider: (identifier)
+      arguments: (provider_arguments
+        (provider_argument
+          (literal (string_literal (simple_string))))))))
 
 ================================================================================
 Type provider - multiple arguments
 ================================================================================
 
-type Data = provider<"arg1", "arg2">
+type Data = provider!("arg1", "arg2")
 
 --------------------------------------------------------------------------------
 
@@ -189,9 +191,33 @@ type Data = provider<"arg1", "arg2">
   (type_statement
     name: (identifier)
     definition: (type_provider
-      provider: (path (identifier))
-      (literal (string_literal))
-      (literal (string_literal)))))
+      provider: (identifier)
+      arguments: (provider_arguments
+        (provider_argument
+          (literal (string_literal (simple_string))))
+        (provider_argument
+          (literal (string_literal (simple_string))))))))
+
+================================================================================
+Type provider - with named argument
+================================================================================
+
+type Person = shex!("schema.shex", shape: "PersonShape")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_statement
+    name: (identifier)
+    definition: (type_provider
+      provider: (identifier)
+      arguments: (provider_arguments
+        (provider_argument
+          (literal (string_literal (simple_string))))
+        (provider_argument
+          (named_argument
+            name: (identifier)
+            value: (literal (string_literal (simple_string)))))))))
 
 ================================================================================
 Type application

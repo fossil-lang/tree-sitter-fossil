@@ -232,16 +232,34 @@ module.exports = grammar({
       '>'
     )),
 
-    type_provider: $ => prec(8, seq(
-      field('provider', $.path),
-      '<',
-      seq(
-        $.literal,
-        repeat(seq(',', $.literal)),
-        optional(',')
-      ),
-      '>'
+    // Type provider with Rust-like macro syntax: csv!("path"), shex!("path", shape: "Name")
+    type_provider: $ => prec(9, seq(
+      field('provider', $.identifier),
+      '!',
+      '(',
+      optional(field('arguments', $.provider_arguments)),
+      ')'
     )),
+
+    // Provider arguments: positional and named
+    provider_arguments: $ => seq(
+      $.provider_argument,
+      repeat(seq(',', $.provider_argument)),
+      optional(',')
+    ),
+
+    // A provider argument can be positional (just a value) or named (key: value)
+    provider_argument: $ => choice(
+      $.named_argument,
+      $.literal,
+    ),
+
+    // Named argument: shape: "PersonShape"
+    named_argument: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('value', $.literal)
+    ),
 
     parenthesized_type: $ => seq('(', $._type, ')'),
 
@@ -273,7 +291,51 @@ module.exports = grammar({
 
     integer_literal: $ => /[0-9]+/,
 
-    string_literal: $ => /"([^"\\]|\\.)*"/,
+    // String literal - can be simple or interpolated
+    string_literal: $ => choice(
+      $.simple_string,
+      $.interpolated_string,
+    ),
+
+    // Simple string without interpolation
+    simple_string: $ => /"([^"\\$]|\\.|\$[^{])*"/,
+
+    // Interpolated string containing ${...} expressions
+    interpolated_string: $ => seq(
+      '"',
+      repeat(choice(
+        $.string_content,
+        $.escape_sequence,
+        $.interpolation,
+      )),
+      '"'
+    ),
+
+    // Regular string content (no $ or " or \)
+    string_content: $ => /[^"\\$]+/,
+
+    // Escape sequences
+    escape_sequence: $ => token.immediate(/\\./),
+
+    // String interpolation: ${expression}
+    interpolation: $ => seq(
+      '${',
+      field('expression', $._interpolation_expression),
+      '}'
+    ),
+
+    // Simplified expression for inside interpolation
+    _interpolation_expression: $ => choice(
+      $.identifier,
+      $.interpolation_member_expression,
+    ),
+
+    // Member access inside interpolation: person.name
+    interpolation_member_expression: $ => prec.left(10, seq(
+      field('object', choice($.identifier, $.interpolation_member_expression)),
+      '.',
+      field('property', $.identifier)
+    )),
 
     boolean_literal: $ => choice('true', 'false'),
 

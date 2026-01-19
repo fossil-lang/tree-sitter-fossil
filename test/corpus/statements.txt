@@ -116,7 +116,7 @@ type Person = {
 Type statement - type provider
 ================================================================================
 
-type Data = csv<"file.csv">
+type Data = csv!("file.csv")
 
 --------------------------------------------------------------------------------
 
@@ -124,8 +124,10 @@ type Data = csv<"file.csv">
   (type_statement
     name: (identifier)
     definition: (type_provider
-      provider: (path (identifier))
-      (literal (string_literal)))))
+      provider: (identifier)
+      arguments: (provider_arguments
+        (provider_argument
+          (literal (string_literal (simple_string))))))))
 
 ================================================================================
 Multiple statements

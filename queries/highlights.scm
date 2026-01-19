@@ -8,7 +8,7 @@
 ["true" "false"] @boolean
 
 ; Operators
-["|>" "->" "=" ":" "::" "." "#" ":>"] @operator
+["|>" "->" "=" "::" "." "#"] @operator
 
 ; Delimiters
 ["(" ")" "{" "}" "[" "]" "<" ">"] @punctuation.bracket
@@ -16,7 +16,21 @@
 
 ; Literals
 (integer_literal) @number
-(string_literal) @string
+
+; Simple strings
+(simple_string) @string
+
+; Interpolated strings
+(interpolated_string "\"" @string)
+(string_content) @string
+(escape_sequence) @string.escape
+
+; String interpolation delimiters and content
+(interpolation "${" @punctuation.special)
+(interpolation "}" @punctuation.special)
+(interpolation expression: (identifier) @variable)
+(interpolation expression: (interpolation_member_expression) @variable)
+(interpolation_member_expression property: (identifier) @property)
 
 ; Comments
 (comment) @comment
@@ -31,8 +45,15 @@
 ; Types
 (type_statement name: (identifier) @type)
 (named_type (path) @type)
-(type_provider provider: (path) @function.builtin)
 (type_application constructor: (path) @type)
+
+; Type providers (macros like csv!, shex!, json!, sql!)
+(type_provider provider: (identifier) @function.macro)
+(type_provider "!" @punctuation.special)
+
+; Named arguments in provider calls
+(named_argument name: (identifier) @variable.parameter)
+(named_argument ":" @operator)
 
 ; Imports
 (import_statement "open" @keyword.import)
@@ -46,12 +67,16 @@
 (field_access_expression field: (identifier) @property)
 (record_field name: (identifier) @property)
 (record_type_field name: (identifier) @property)
+(record_type_field ":" @operator)
 
 ; Function applications
 (application_expression function: (path) @function)
 (application_expression function: (identifier) @function)
 
 ; Attributes
+(attribute "#" @punctuation.special)
+(attribute "[" @punctuation.special)
+(attribute "]" @punctuation.special)
 (attribute name: (identifier) @attribute)
 
 ; Paths - namespace segments
