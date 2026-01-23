@@ -19,6 +19,10 @@
     (type_provider)
   ] @fold)
 
+; Fold trait and impl bodies
+(trait_statement) @fold
+(impl_statement) @fold
+
 ; Fold function argument lists (when multi-line)
 (argument_list) @fold
 (parameter_list) @fold

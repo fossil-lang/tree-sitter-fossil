@@ -7,6 +7,8 @@
   (record_type)
   (argument_list)
   (parameter_list)
+  (trait_statement)
+  (impl_statement)
 ] @indent
 
 ; Decrease indent after closing brackets
@@ -19,6 +21,7 @@
 ; Maintain indent for these
 [
   (let_statement)
+  (const_statement)
   (import_statement)
   (type_statement)
 ] @indent.auto

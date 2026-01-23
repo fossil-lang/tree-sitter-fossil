@@ -31,7 +31,10 @@ module.exports = grammar({
     _statement: $ => choice(
       $.import_statement,
       $.let_statement,
+      $.const_statement,
       $.type_statement,
+      $.trait_statement,
+      $.impl_statement,
       $.expression_statement,
     ),
 
@@ -48,6 +51,44 @@ module.exports = grammar({
       'let',
       field('name', $.identifier),
       optional(seq(':', field('type', $._type))),
+      '=',
+      field('value', $._expression)
+    ),
+
+    const_statement: $ => seq(
+      'const',
+      field('name', $.identifier),
+      optional(seq(':', field('type', $._type))),
+      '=',
+      field('value', $._expression)
+    ),
+
+    trait_statement: $ => seq(
+      'trait',
+      field('name', $.identifier),
+      '{',
+      repeat($.trait_method),
+      '}'
+    ),
+
+    trait_method: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('type', $._type)
+    ),
+
+    impl_statement: $ => seq(
+      'impl',
+      field('trait', $.identifier),
+      'for',
+      field('type', $.identifier),
+      '{',
+      repeat($.impl_method),
+      '}'
+    ),
+
+    impl_method: $ => seq(
+      field('name', $.identifier),
       '=',
       field('value', $._expression)
     ),

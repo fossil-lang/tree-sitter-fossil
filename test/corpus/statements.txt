@@ -130,6 +130,123 @@ type Data = csv!("file.csv")
           (literal (string_literal (simple_string))))))))
 
 ================================================================================
+Const binding - simple
+================================================================================
+
+const ROOT = "path/to/dir"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_statement
+    name: (identifier)
+    value: (literal (string_literal (simple_string)))))
+
+================================================================================
+Const binding - with type annotation
+================================================================================
+
+const MAX: int = 100
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_statement
+    name: (identifier)
+    type: (primitive_type)
+    value: (literal (integer_literal))))
+
+================================================================================
+Trait statement - single method
+================================================================================
+
+trait Stringable {
+    to_string: (self) -> string
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trait_statement
+    name: (identifier)
+    (trait_method
+      name: (identifier)
+      type: (function_type
+        (named_type (path (identifier)))
+        return: (primitive_type)))))
+
+================================================================================
+Trait statement - multiple methods
+================================================================================
+
+trait Showable {
+    show: (self) -> string
+    size: (self) -> int
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trait_statement
+    name: (identifier)
+    (trait_method
+      name: (identifier)
+      type: (function_type
+        (named_type (path (identifier)))
+        return: (primitive_type)))
+    (trait_method
+      name: (identifier)
+      type: (function_type
+        (named_type (path (identifier)))
+        return: (primitive_type)))))
+
+================================================================================
+Impl statement - single method
+================================================================================
+
+impl Stringable for Order {
+    to_string = fn (self) -> "Order"
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_statement
+    trait: (identifier)
+    type: (identifier)
+    (impl_method
+      name: (identifier)
+      value: (function_expression
+        parameters: (parameter_list (parameter name: (identifier)))
+        body: (literal (string_literal (simple_string)))))))
+
+================================================================================
+Impl statement - multiple methods
+================================================================================
+
+impl Showable for Person {
+    show = fn (self) -> "Person"
+    size = fn (self) -> 42
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_statement
+    trait: (identifier)
+    type: (identifier)
+    (impl_method
+      name: (identifier)
+      value: (function_expression
+        parameters: (parameter_list (parameter name: (identifier)))
+        body: (literal (string_literal (simple_string)))))
+    (impl_method
+      name: (identifier)
+      value: (function_expression
+        parameters: (parameter_list (parameter name: (identifier)))
+        body: (literal (integer_literal))))))
+
+================================================================================
 Multiple statements
 ================================================================================
 

@@ -1,5 +1,5 @@
 ; Keywords
-["let" "type" "open" "as" "fn"] @keyword
+["let" "const" "type" "trait" "impl" "for" "open" "as" "fn"] @keyword
 
 ; Builtin types
 ["int" "bool" "string"] @type.builtin
@@ -62,6 +62,27 @@
 
 ; Let bindings
 (let_statement name: (identifier) @variable)
+
+; Const bindings
+(const_statement "const" @keyword)
+(const_statement name: (identifier) @constant)
+
+; Trait definitions
+(trait_statement "trait" @keyword)
+(trait_statement name: (identifier) @type)
+(trait_method name: (identifier) @function)
+(trait_method ":" @operator)
+
+; Impl blocks
+(impl_statement "impl" @keyword)
+(impl_statement "for" @keyword)
+(impl_statement trait: (identifier) @type)
+(impl_statement type: (identifier) @type)
+(impl_method name: (identifier) @function)
+
+; Self keyword (as identifier)
+((identifier) @variable.builtin
+  (#eq? @variable.builtin "self"))
 
 ; Field access
 (field_access_expression field: (identifier) @property)
